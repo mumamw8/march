@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>March Directory · Find a tool for every job</title>
+  <meta name="description" content="A directory of AI tools and use cases, with articles on how teams put them to work." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body class="theme-directory" data-page="directory">
+  <a class="skip" href="#main">Skip to content</a>
+  <p class="sample-banner">Sample catalog for layout and browsing. Entries are placeholders, not live products.</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/index.html"><span class="brand-mark">M</span> March <span class="brand-section">Directory</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/index.html" aria-current="page">Tools</a>
+        <a href="/usecases.html">Use cases</a>
+        <a href="/articles.html">Articles</a>
+        <a href="/saved.html">Saved</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="/saved.html">Saved</a>
+        <a class="btn btn-soft" href="/submit.html">Submit</a>
+        <button class="menu-btn" type="button" aria-label="Open menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="dir-hero wrap">
+      <p class="dir-kicker">Community catalog · Sample entries until you add your own</p>
+      <h1>Find a tool for every job</h1>
+      <p class="lede">AI tools and use cases, kept in one directory</p>
+      <a class="btn btn-primary" href="/submit.html">Submit a tool</a>
+      <div class="seg" role="tablist" aria-label="Directory type">
+        <a class="on" href="/index.html">Tools</a>
+        <a href="/usecases.html">Use cases</a>
+      </div>
+      <form class="search" role="search" onsubmit="return false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input id="search" type="search" placeholder="Search by name, maker, or description" aria-label="Search tools" />
+      </form>
+      <fieldset class="chips" id="chips" aria-label="Categories"></fieldset>
+    </section>
+    <div class="list-head">
+      <h2 id="list-title">Trending tools</h2>
+      <div class="seg sort" aria-label="Sort">
+        <button class="on" type="button" data-sort="trending">Trending</button>
+        <button type="button" data-sort="top">Top</button>
+        <button type="button" data-sort="new">New</button>
+      </div>
+    </div>
+    <div class="rows" id="rows"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>March · Articles and a directory of AI tools and use cases</span>
+      <span><a href="/articles.html">Articles</a> · <a href="/submit.html">Submit</a></span>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

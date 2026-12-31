@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Submit · March</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body class="theme-directory" data-page="submit">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/index.html"><span class="brand-mark">M</span> March <span class="brand-section">Directory</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/index.html">Tools</a>
+        <a href="/usecases.html">Use cases</a>
+        <a href="/articles.html">Articles</a>
+        <a href="/saved.html">Saved</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="/saved.html">Saved</a>
+        <button class="menu-btn" type="button" aria-label="Open menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="form-page">
+    <h1>Submit an entry</h1>
+    <p class="lede">Add an article, a tool, or a use case. For now the entry is kept in this browser.</p>
+    <form id="submit-form">
+      <div class="field">
+        <label for="kind">Type</label>
+        <select id="kind" name="kind" required>
+          <option value="tool">Tool</option>
+          <option value="usecase">Use case</option>
+          <option value="article">Article</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="name">Name or title</label>
+        <input id="name" name="name" required maxlength="80" />
+      </div>
+      <div class="field">
+        <label for="maker">Maker, team, or author</label>
+        <input id="maker" name="maker" maxlength="80" />
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+          <option>Sales</option>
+          <option>Marketing</option>
+          <option>Recruiting</option>
+          <option>Operations</option>
+          <option>Engineering</option>
+          <option>Product</option>
+          <option>Design</option>
+          <option>Support</option>
+          <option>Legal</option>
+          <option>Getting started</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="summary">Short description</label>
+        <textarea id="summary" name="summary" required maxlength="280"></textarea>
+      </div>
+      <div class="field">
+        <label for="details">Article body, if this is an article</label>
+        <textarea id="details" name="details" maxlength="4000"></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">Save entry</button>
+      <p class="form-note">Permanent posts belong in the site’s data files until a shared database is added.</p>
+    </form>
+    <div class="form-ok" id="submit-ok" hidden></div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>March · Articles and a directory of AI tools and use cases</span>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>
