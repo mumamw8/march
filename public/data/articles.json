@@ -1,0 +1,246 @@
+[
+  {
+    "slug": "research-desk-for-sales",
+    "title": "Give every sales rep a research desk",
+    "dek": "A small team can brief each call with sourced account notes, then keep the send in a person's hands.",
+    "category": "Sales",
+    "date": "2026-12-29",
+    "minutes": 6,
+    "author": "March editors",
+    "featured": true,
+    "coverTitle": "Research desk for sales calls",
+    "palette": ["#1fb6a6", "#0d3d38"],
+    "relatedTools": ["briefwright", "call-notes"],
+    "body": [
+      "A sales call goes better when the rep already knows the account, the people in the room, and the open questions. Most teams still assemble that brief by hand, the night before, from tabs that do not talk to each other.",
+      "A research desk is a narrower job. One assistant gathers public filings, recent news, and the last notes in the CRM. A second assistant turns that pile into a one-page brief. The rep reads it, edits it, and decides what to say.",
+      "## What the brief should contain",
+      "Keep the brief short enough to read in five minutes. Name the company, why the meeting exists, who will be there, what changed since the last conversation, and three questions worth asking. Every factual line needs a source the rep can open.",
+      "Leave blanks where the sources are thin. A guessed headcount or an invented budget is worse than an empty field, because the rep will repeat it in the room.",
+      "## Where a person still decides",
+      "The desk can draft the brief and a follow-up note. It should not send the note, change the CRM stage, or book the next meeting. Those stay with the rep, who knows the relationship.",
+      "Start with one team and one meeting type. If the briefs save time for two weeks without adding cleanup, then widen the desk to renewals or first calls."
+    ]
+  },
+  {
+    "slug": "creative-tests-one-variable",
+    "title": "Run creative tests that change one thing at a time",
+    "dek": "When a campaign moves the headline, image, and audience together, nobody can tell which change earned the result.",
+    "category": "Marketing",
+    "date": "2026-12-29",
+    "minutes": 6,
+    "author": "March editors",
+    "coverTitle": "Creative tests, one variable",
+    "palette": ["#3b82f6", "#0f274f"],
+    "relatedTools": ["ad-ledger", "hook-lab"],
+    "body": [
+      "Most creative reviews stall for a simple reason: the new ad is a different ad. The headline changed, the image changed, and the audience changed. A lift or a drop cannot be pinned on any one of those.",
+      "A useful assistant reads last week's results, names the current control, and drafts the next test with a single change. The marketer still approves the spend and the launch.",
+      "## Keep a control",
+      "Write down the ad that is currently winning, including audience and placement. Every new variant should differ from that control in one named way: the first line, the offer, or the image crop.",
+      "If two things must change together, treat that as a new campaign, not a test. Say so in the notes so next week's review does not pretend the result is clean.",
+      "## Review on a schedule",
+      "A Monday read of spend, click-through, and conversion is enough for most small teams. The assistant can flag a runaway budget. A person still decides whether to pause, scale, or leave the test running."
+    ]
+  },
+  {
+    "slug": "support-drafts-you-still-send",
+    "title": "Draft support replies without handing over the send",
+    "dek": "An assistant can sort the queue and write a first reply. A person still checks the facts and presses send.",
+    "category": "Support",
+    "date": "2026-12-22",
+    "minutes": 5,
+    "author": "March editors",
+    "coverTitle": "Support drafts, human send",
+    "palette": ["#f472b6", "#4a1533"],
+    "relatedTools": ["queue-sorter", "reply-desk"],
+    "body": [
+      "Support queues fill with the same questions in slightly different words. An assistant is good at grouping those threads and drafting a reply from the help center. It is bad at knowing when a customer is angry, or when the help center is out of date.",
+      "The safer pattern is draft-first. The assistant labels the thread, pulls the matching article, and writes a reply in the team's voice. The agent edits and sends.",
+      "## What to automate first",
+      "Start with password resets, invoice copies, and shipping status. These have a known answer and a clear source. Leave refunds, legal threats, and account closures in a human-only lane.",
+      "## Keep the source visible",
+      "Every draft should show the article or order record it used. If the assistant cannot find a source, it should say so and stop, rather than filling the gap with a fluent guess."
+    ]
+  },
+  {
+    "slug": "founder-week-with-assistants",
+    "title": "A founder's week with a small set of assistants",
+    "dek": "Four narrow jobs beat one assistant that tries to run the whole company.",
+    "category": "Getting started",
+    "date": "2026-12-18",
+    "minutes": 8,
+    "author": "March editors",
+    "coverTitle": "A founder's assistant week",
+    "palette": ["#fb923c", "#4a2208"],
+    "relatedTools": ["week-board", "inbox-clerk"],
+    "body": [
+      "Founders often start with one chat window and a long prompt. The work improves when each assistant has one job, a short list of tools, and a person who owns the result.",
+      "A practical week uses four jobs: inbox triage, meeting prep, a Friday metrics note, and a draft of the customer update. None of them send or publish on their own.",
+      "## Give each job a boundary",
+      "Write the job in one sentence. Name the inputs it may read. Name the actions it may draft. Name the actions it must never take. That boundary is more useful than a longer personality prompt.",
+      "## Review at the same time each day",
+      "Assistants create a pile of drafts. If nobody reviews them, the pile becomes noise. A 20-minute morning pass is enough: approve, edit, or discard."
+    ]
+  },
+  {
+    "slug": "design-critique-from-a-screenshot",
+    "title": "Get a ranked design critique from a screenshot",
+    "dek": "A useful critique names the problem, the severity, and a fix a designer can try today.",
+    "category": "Design",
+    "date": "2026-12-16",
+    "minutes": 7,
+    "author": "March editors",
+    "coverTitle": "Ranked design critique",
+    "palette": ["#a78bfa", "#2e1a5c"],
+    "relatedTools": ["critique-board"],
+    "body": [
+      "Design feedback often arrives as taste: \"make it pop,\" or \"this feels off.\" A ranked critique is more useful. It lists issues by severity, points at the place on the screen, and suggests a concrete change.",
+      "An assistant can do the first pass from a screenshot or a URL. The designer still decides which notes are real, which are preference, and which would break the product.",
+      "## Ask for severity, not a redesign",
+      "Request three bands: blocks the task, slows the task, or polish. Ask for the smallest fix that would clear each issue. A full restyle is rarely the right first note.",
+      "## Check the critique against the brief",
+      "If the product must stay quiet and dense, a note that asks for a louder hero may be wrong even if the screenshot looks plain. The brief wins."
+    ]
+  },
+  {
+    "slug": "recruiting-scorecards",
+    "title": "Keep interview scorecards tied to the same rubric",
+    "dek": "Hiring notes drift when every interviewer invents a private scale. A shared rubric keeps the debrief honest.",
+    "category": "Recruiting",
+    "date": "2026-12-12",
+    "minutes": 6,
+    "author": "March editors",
+    "coverTitle": "Interview scorecards",
+    "palette": ["#34d399", "#0d3b2e"],
+    "relatedTools": ["scorecard-desk"],
+    "body": [
+      "A hiring loop fails quietly when one interviewer scores \"culture\" and another scores \"could they do the take-home.\" The debrief then argues about impressions instead of evidence.",
+      "An assistant can turn interview notes into a scorecard against a rubric the team already agreed. It should quote the notes, not invent a story about the candidate.",
+      "## Write the rubric first",
+      "Four to six criteria is enough. For each one, describe what a strong, mixed, and weak signal looks like. The assistant fills the card from the notes and leaves a criterion blank when the interview never touched it.",
+      "## The hiring manager still decides",
+      "A filled scorecard is a briefing, not a verdict. The manager reads the quotes, talks to the interviewers, and makes the call."
+    ]
+  },
+  {
+    "slug": "ops-weekly-exception-report",
+    "title": "A weekly exception report for operations",
+    "dek": "Most weeks are fine. The useful report is the short list of things that broke the usual pattern.",
+    "category": "Operations",
+    "date": "2026-12-11",
+    "minutes": 5,
+    "author": "March editors",
+    "coverTitle": "Weekly exception report",
+    "palette": ["#38bdf8", "#0c3348"],
+    "relatedTools": ["exception-watch"],
+    "body": [
+      "Operations dashboards often show every metric, every week. People stop reading them. An exception report is shorter: what missed its usual range, what is waiting on a person, and what changed since last Friday.",
+      "An assistant can assemble that list from sheets, tickets, and inboxes. It should not close tickets or message vendors unless a person approves the action.",
+      "## Define an exception",
+      "Write the thresholds down. A shipment two days late is an exception. A ticket open past its promise is an exception. A metric that moved inside its normal band is not.",
+      "## End with owners",
+      "Each exception needs a name next to it. A list with no owner is a worry list, not an operations report."
+    ]
+  },
+  {
+    "slug": "product-notes-after-calls",
+    "title": "Turn customer calls into product notes the same day",
+    "dek": "The useful output is a short note: what the customer tried to do, where they got stuck, and what they asked for.",
+    "category": "Product",
+    "date": "2026-12-09",
+    "minutes": 6,
+    "author": "March editors",
+    "coverTitle": "Product notes after calls",
+    "palette": ["#f59e0b", "#4a2e05"],
+    "relatedTools": ["call-notes", "spec-shelf"],
+    "body": [
+      "Product teams lose call insight when the recording sits unwatched. A same-day note is enough: the job the customer was doing, the friction, the workaround, and any request they made in their own words.",
+      "An assistant can draft that note from a transcript. A product manager edits it and files it with the account name and date.",
+      "## Separate observation from request",
+      "\"They exported the CSV and rebuilt the chart in a spreadsheet\" is an observation. \"They asked for a dashboard\" is a request. Mixing the two makes every call look like a feature vote.",
+      "## Look for repeats, not one loud call",
+      "One request is a data point. The same friction in five notes is a pattern worth a spec."
+    ]
+  },
+  {
+    "slug": "legal-first-pass-review",
+    "title": "A first-pass contract review that stays in draft",
+    "dek": "An assistant can flag unusual clauses and draft questions. Counsel still owns the advice.",
+    "category": "Legal",
+    "date": "2026-12-04",
+    "minutes": 7,
+    "author": "March editors",
+    "coverTitle": "First-pass contract review",
+    "palette": ["#94a3b8", "#1e293b"],
+    "relatedTools": ["clause-flag"],
+    "body": [
+      "Small teams sign vendor contracts without a slow legal queue. A first-pass review can still help: list the parties, the term, the liability cap, the data clauses, and anything that differs from the team's usual fallback.",
+      "The assistant should quote the clause and name the risk in plain language. It should not tell the team the contract is safe to sign.",
+      "## Keep a playbook",
+      "Write the fallback positions once: payment terms, liability, termination, and data use. The review compares the draft against that playbook and marks each miss.",
+      "## Escalate the real issues",
+      "Unlimited liability, broad IP assignment, and unclear data processing need a lawyer. The assistant's job is to make sure those clauses are not missed in a rushed read."
+    ]
+  },
+  {
+    "slug": "engineering-oncall-handoff",
+    "title": "Write on-call handoffs that the next engineer can use",
+    "dek": "A handoff is useful when it names what broke, what was tried, and what is still open.",
+    "category": "Engineering",
+    "date": "2026-11-28",
+    "minutes": 5,
+    "author": "March editors",
+    "coverTitle": "On-call handoff notes",
+    "palette": ["#22c55e", "#12351c"],
+    "relatedTools": ["handoff-log"],
+    "body": [
+      "On-call notes often live in a chat thread that the next engineer has to reconstruct. A handoff page is kinder: current incidents, what changed in the last shift, and the checks that still need a person.",
+      "An assistant can draft the handoff from alerts, deploys, and the incident channel. The outgoing engineer edits it before the shift ends.",
+      "## Prefer facts over mood",
+      "\"Error rate returned to baseline at 16:10 after the rollback\" is a handoff. \"Things seem calmer\" is not.",
+      "## Leave the open questions visible",
+      "If the cause is still unknown, say that. A guessed root cause in a handoff sends the next engineer down the wrong path."
+    ]
+  },
+  {
+    "slug": "getting-started-with-a-catalog",
+    "title": "Start a catalog of tools and use cases",
+    "dek": "A directory stays useful when each entry says the job, the owner, and when it was last checked.",
+    "category": "Getting started",
+    "date": "2026-11-20",
+    "minutes": 4,
+    "author": "March editors",
+    "coverTitle": "Start a tool catalog",
+    "palette": ["#e879f9", "#4a1458"],
+    "relatedTools": ["briefwright"],
+    "body": [
+      "Teams collect AI tools in bookmarks, chats, and private docs. A catalog is the shared version: one row per tool or use case, with a category, a short description, and a date.",
+      "March is built for that job. Articles explain a workflow. The directory keeps the tools and use cases you want to track.",
+      "## Write entries a stranger can scan",
+      "Name the job in the first line. Say who it is for. Skip slogans. If you have not tried the tool, mark the entry as unreviewed.",
+      "## Review on a cadence",
+      "A catalog goes stale. Once a month, check the saved list, archive what nobody uses, and update the entries that changed."
+    ]
+  },
+  {
+    "slug": "marketing-calendar-from-notes",
+    "title": "Build a marketing calendar from notes you already have",
+    "dek": "The calendar is easier to trust when each item points back to a launch, a customer story, or a dated event.",
+    "category": "Marketing",
+    "date": "2026-11-14",
+    "minutes": 5,
+    "author": "March editors",
+    "coverTitle": "Calendar from working notes",
+    "palette": ["#f43f5e", "#4c1020"],
+    "relatedTools": ["hook-lab", "week-board"],
+    "body": [
+      "A content calendar often starts as a blank grid. It is more grounded when it starts from notes the team already wrote: launch dates, customer quotes, and questions sales keeps hearing.",
+      "An assistant can group those notes into a two-week calendar and draft outlines. A marketer still chooses what ships.",
+      "## One source per item",
+      "Each calendar row should name its source. If there is no source, the item is an idea, not a commitment.",
+      "## Leave room for the week itself",
+      "A full calendar with no slack breaks as soon as a launch slips. Keep two open slots."
+    ]
+  }
+]
