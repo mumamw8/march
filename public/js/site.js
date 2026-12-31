@@ -80,14 +80,18 @@ async function loadAll() {
   state.usecases = [...extra.filter((x) => x.kind === "usecase"), ...usecases];
 }
 
-function coverMarkup(article, large = false) {
+function coverMarkup(article) {
   const [a, b] = article.palette || ["#1fb6a6", "#0d3d38"];
   return `
     <div class="cover" aria-hidden="true">
-      <div class="cover-left" style="background:${a}">
-        <div class="cover-mark"><i></i><i></i></div>
+      <div class="cover-left" style="background:${escapeHtml(a)}">
+        <svg class="cover-mark" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+          <path d="M-20 70c30-50 110-60 150-20 30 30 20 60 50 80s50 70 20 100H-20z" fill="#fff" opacity=".14"/>
+          <path d="M-20 130c40-30 90-10 120 20 20 20 30 40 30 70H-20z" fill="#fff" opacity=".1"/>
+          <path d="M68 128V74l32 32 32-32v54" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </div>
-      <div class="cover-right" style="background:${b}">
+      <div class="cover-right" style="background:${escapeHtml(b)}">
         <div class="cover-title">${escapeHtml(article.coverTitle || article.title)}</div>
       </div>
     </div>
@@ -98,7 +102,7 @@ function articleCard(article) {
   return `
     <a class="card" href="/article.html?slug=${encodeURIComponent(article.slug)}">
       ${coverMarkup(article)}
-      <div class="meta"><b>${escapeHtml(article.category)}</b><span>·</span><span>${formatDate(article.date)}</span><span>·</span><span>${article.minutes} min</span></div>
+      <div class="meta"><b>${escapeHtml(article.category)}</b><span>·</span><span>${formatDate(article.date)}</span><span>·</span><span>${escapeHtml(article.minutes)} min</span></div>
       <h3>${escapeHtml(article.title)}</h3>
       <p>${escapeHtml(article.dek)}</p>
       <div class="author">${escapeHtml(article.author)}</div>
@@ -119,7 +123,7 @@ function rowMarkup(item, index, kind) {
       </a>
       <div class="row-side">
         <div class="saves">${formatCount(item.saves || 0)}</div>
-        <button class="save-btn${saved ? " on" : ""}" type="button" data-save="${kind}:${escapeHtml(item.slug)}">${saved ? "Saved" : "Save"}</button>
+        <button class="save-btn${saved ? " on" : ""}" type="button" data-save="${kind}:${escapeHtml(item.slug)}" aria-pressed="${saved}">${saved ? "Saved" : "Save"}</button>
       </div>
     </div>
   `;
@@ -136,7 +140,9 @@ function bindSaves(root = document) {
       else set.add(key);
       writeSaved(set);
       btn.classList.toggle("on", set.has(key));
-      btn.textContent = set.has(key) ? "Saved" : "Save";
+      btn.setAttribute("aria-pressed", String(set.has(key)));
+      btn.textContent = set.has(key) ? "Saved" : btn.dataset.label || "Save";
+      if (document.body.dataset.page === "saved") renderSaved();
     });
   });
 }
@@ -153,10 +159,10 @@ function renderDirectory(kind) {
   });
   if (sort === "top") list = [...list].sort((a, b) => (b.saves || 0) - (a.saves || 0));
   if (sort === "new") list = [...list].sort((a, b) => String(b.added).localeCompare(String(a.added)));
-  if (sort === "trending") list = [...list].sort((a, b) => (b.saves || 0) - (a.saves || 0));
+  if (sort === "trending") list = [...list].sort((a, b) => (b.trending || 0) - (a.trending || 0));
 
   const noun = kind === "usecase" ? "use cases" : "tools";
-  $("#list-title").innerHTML = `${sort === "new" ? "New" : sort === "top" ? "Top" : "Trending"} ${noun} <span class="count">${list.length}</span>`;
+  $("#list-title").innerHTML = `${sort === "new" ? `New ${noun}` : sort === "top" ? "Most saved" : `Trending ${noun}`} <span class="count">${list.length}</span>`;
   const rows = $("#rows");
   if (!list.length) {
     rows.innerHTML = `<p class="empty">No ${noun} match that search. Try another name, maker, or category.</p>`;
@@ -169,8 +175,10 @@ function renderDirectory(kind) {
 function setupDirectory(kind) {
   const chips = $("#chips");
   const cats = CATEGORIES.filter((c) => c !== "Getting started");
+  const wanted = params().get("category");
+  const initial = cats.includes(wanted) ? wanted : "All";
   chips.innerHTML = cats
-    .map((c, i) => `<button class="chip${i === 0 ? " on" : ""}" type="button" data-category="${c}" aria-pressed="${i === 0}">${c}</button>`)
+    .map((c) => `<button class="chip${c === initial ? " on" : ""}" type="button" data-category="${c}" aria-pressed="${c === initial}">${c}</button>`)
     .join("");
   chips.addEventListener("click", (event) => {
     const btn = event.target.closest(".chip");
@@ -200,7 +208,7 @@ function renderArticles() {
     featuredRoot.hidden = false;
     featuredRoot.innerHTML = `
       <a class="featured" href="/article.html?slug=${encodeURIComponent(featured.slug)}">
-        ${coverMarkup(featured, true)}
+        ${coverMarkup(featured)}
         <div class="featured-copy">
           <div class="meta"><b>${escapeHtml(featured.category)}</b><span>·</span><span>${formatDate(featured.date)}</span><span>·</span><span>${featured.minutes} min</span></div>
           <h2>${escapeHtml(featured.title)}</h2>
@@ -214,7 +222,8 @@ function renderArticles() {
     featuredRoot.innerHTML = "";
   }
   const teams = new Set(state.articles.map((a) => a.category)).size;
-  $("#article-count").textContent = `${list.length} article${list.length === 1 ? "" : "s"}, ${teams} topics.`;
+  const count = `${list.length} article${list.length === 1 ? "" : "s"}`;
+  $("#article-count").textContent = category === "All" ? `${count}, ${teams} topics.` : `${count}.`;
   const grid = $("#article-grid");
   const cards = category === "All" ? list.filter((a) => a.slug !== featured?.slug) : list;
   grid.innerHTML = cards.length
@@ -239,9 +248,9 @@ function setupArticles() {
 
 function renderArticle() {
   const slug = params().get("slug");
-  const article = state.articles.find((a) => a.slug === slug) || state.articles[0];
+  const article = state.articles.find((a) => a.slug === slug);
   if (!article) {
-    $("#article-root").innerHTML = `<p class="empty">That article is not in the catalog.</p>`;
+    $("#article-root").innerHTML = `<p class="empty">That article is not in the catalog. <a href="/articles.html">See all articles</a></p>`;
     return;
   }
   document.title = `${article.title} · March`;
@@ -254,8 +263,9 @@ function renderArticle() {
     .map(
       (tool) => `
       <a href="/item.html?kind=tool&slug=${encodeURIComponent(tool.slug)}">
-        <strong>${escapeHtml(tool.name)}</strong>
-        <span>${escapeHtml(tool.summary)}</span>
+        <span class="avatar" style="background:${escapeHtml(tool.color || "#111")}" aria-hidden="true">${escapeHtml(tool.mark || tool.name[0])}</span>
+        <span><strong>${escapeHtml(tool.name)}</strong><span class="related-sum">${escapeHtml(tool.summary)}</span></span>
+        <span class="related-go">View tool</span>
       </a>`
     )
     .join("");
@@ -267,7 +277,7 @@ function renderArticle() {
       <p class="dek">${escapeHtml(article.dek)}</p>
       <div class="article-actions">
         <a class="btn btn-primary" href="/index.html">Browse the directory</a>
-        <a class="btn btn-ghost" href="/submit.html">Submit an article</a>
+        <a class="btn btn-ghost" href="/submit.html?kind=article">Submit an article</a>
       </div>
     </header>
     <hr class="article-rule" />
@@ -280,28 +290,32 @@ function renderItem() {
   const kind = params().get("kind") === "usecase" ? "usecase" : "tool";
   const slug = params().get("slug");
   const pool = kind === "usecase" ? state.usecases : state.tools;
-  const item = pool.find((x) => x.slug === slug) || pool[0];
+  const item = pool.find((x) => x.slug === slug);
   const back = kind === "usecase" ? "/usecases.html" : "/index.html";
+  document.querySelectorAll(".nav a").forEach((a) => {
+    if (a.getAttribute("href") === back) a.setAttribute("aria-current", "page");
+  });
   if (!item) {
-    $("#item-root").innerHTML = `<p class="empty">That entry is not in the catalog.</p>`;
+    $("#item-root").innerHTML = `<p class="empty">That entry is not in the catalog. <a href="${back}">Back to directory</a></p>`;
     return;
   }
   document.title = `${item.name} · March Directory`;
   const saved = savedSet().has(`${kind}:${item.slug}`);
+  const inCategory = `${back}?category=${encodeURIComponent(item.category)}`;
   const more = pool.filter((x) => x.category === item.category && x.slug !== item.slug).slice(0, 3);
   $("#item-root").innerHTML = `
     <a class="back" href="${back}">‹ Back to directory</a>
     <div class="avatar detail-avatar" style="background:${escapeHtml(item.color || "#111")}">${escapeHtml(item.mark || item.name[0])}</div>
     <h1>${escapeHtml(item.name)}</h1>
-    <p class="byline">By <strong>${escapeHtml(item.maker)}</strong> · ${escapeHtml(item.category)} · listed ${formatDate(item.added)}</p>
+    <p class="byline">By <strong>${escapeHtml(item.maker)}</strong> · <a href="${inCategory}">${escapeHtml(item.category)}</a> · listed ${formatDate(item.added)}</p>
     <p class="desc">${escapeHtml(item.summary)}</p>
     <div class="detail-actions">
-      <button class="btn btn-primary save-btn${saved ? " on" : ""}" type="button" data-save="${kind}:${escapeHtml(item.slug)}">${saved ? "Saved" : "Save to track"}</button>
+      <button class="btn btn-primary${saved ? " on" : ""}" type="button" data-label="Save to track" aria-pressed="${saved}" data-save="${kind}:${escapeHtml(item.slug)}">${saved ? "Saved" : "Save to track"}</button>
       <span class="saves">${formatCount(item.saves || 0)} saves</span>
     </div>
     <div class="more-head">
       <h2>More in ${escapeHtml(item.category)}</h2>
-      <a href="${back}">View all</a>
+      <a href="${inCategory}">View all</a>
     </div>
     <div class="rows" id="more-rows">${more.map((entry, i) => rowMarkup(entry, i, kind)).join("") || `<p class="empty">No other entries in this category yet.</p>`}</div>
   `;
@@ -310,15 +324,36 @@ function renderItem() {
 
 function setupSubmit() {
   const form = $("#submit-form");
+  const kindSelect = $("#kind");
+  const wanted = params().get("kind");
+  if (["tool", "usecase", "article"].includes(wanted)) kindSelect.value = wanted;
+  const syncKind = () => {
+    const isArticle = kindSelect.value === "article";
+    $("#details-field").hidden = !isArticle;
+    $("#details").required = isArticle;
+    const starter = $('#category option:last-child');
+    starter.disabled = !isArticle;
+    if (!isArticle && starter.selected) $("#category").selectedIndex = 0;
+  };
+  kindSelect.addEventListener("change", syncKind);
+  syncKind();
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const data = Object.fromEntries(new FormData(form).entries());
+    const data = Object.fromEntries([...new FormData(form).entries()].map(([k, v]) => [k, v.trim()]));
     const kind = data.kind;
+    for (const key of kind === "article" ? ["name", "summary", "details"] : ["name", "summary"]) {
+      if (!data[key]) {
+        form.elements[key].value = "";
+        form.reportValidity();
+        return;
+      }
+    }
+    const blocks = (data.details || "").split(/\n\s*\n|\n(?=## )|(?<=^## .*)\n/m).map((b) => b.trim()).filter(Boolean);
     const slug = `${data.name || data.title}`
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "")
-      .slice(0, 48) || `entry-${Date.now()}`;
+      .slice(0, 48)}-${Date.now().toString(36)}`;
     const entry =
       kind === "article"
         ? {
@@ -328,11 +363,11 @@ function setupSubmit() {
             dek: data.summary,
             category: data.category,
             date: new Date().toISOString().slice(0, 10),
-            minutes: 4,
+            minutes: Math.max(1, Math.round(data.details.split(/\s+/).length / 220)),
             author: data.maker || "You",
             coverTitle: data.name,
             palette: ["#1fb6a6", "#0d3d38"],
-            body: [data.summary, data.details || data.summary],
+            body: blocks,
           }
         : {
             kind,
@@ -360,7 +395,21 @@ function setupMenu() {
   const header = $(".site-header");
   const btn = $(".menu-btn");
   if (!btn) return;
-  btn.addEventListener("click", () => header.classList.toggle("open"));
+  btn.addEventListener("click", () => {
+    btn.setAttribute("aria-expanded", String(header.classList.toggle("open")));
+  });
+}
+
+function renderSaved() {
+  const set = savedSet();
+  const rows = [];
+  for (const [kind, pool] of [["tool", state.tools], ["usecase", state.usecases]]) {
+    pool.forEach((item) => {
+      if (set.has(`${kind}:${item.slug}`)) rows.push(rowMarkup(item, rows.length, kind));
+    });
+  }
+  $("#rows").innerHTML = rows.join("") || `<p class="empty">Nothing saved yet. <a href="/index.html">Open the directory</a> and save a tool or use case to track it here.</p>`;
+  bindSaves($("#rows"));
 }
 
 async function main() {
@@ -373,18 +422,7 @@ async function main() {
   if (page === "article") renderArticle();
   if (page === "item") renderItem();
   if (page === "submit") setupSubmit();
-  if (page === "saved") {
-    const set = savedSet();
-    const rows = [];
-    state.tools.forEach((item) => {
-      if (set.has(`tool:${item.slug}`)) rows.push(rowMarkup(item, rows.length, "tool"));
-    });
-    state.usecases.forEach((item) => {
-      if (set.has(`usecase:${item.slug}`)) rows.push(rowMarkup(item, rows.length, "usecase"));
-    });
-    $("#rows").innerHTML = rows.join("") || `<p class="empty">Nothing saved yet. Open the directory and save a tool or use case to track it here.</p>`;
-    bindSaves($("#rows"));
-  }
+  if (page === "saved") renderSaved();
 }
 
 main().catch((err) => {

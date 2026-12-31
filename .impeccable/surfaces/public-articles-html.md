@@ -1,8 +1,8 @@
 ---
 version: 1
-slug: "articles-html"
-primary_target: "articles.html"
-related_targets: ["article.html"]
+slug: "public-articles-html"
+primary_target: "public/articles.html"
+related_targets: ["public/article.html"]
 ---
 
 # Articles

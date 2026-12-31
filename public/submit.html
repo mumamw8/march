@@ -19,8 +19,7 @@
         <a href="/saved.html">Saved</a>
       </nav>
       <div class="header-actions">
-        <a class="btn btn-ghost" href="/saved.html">Saved</a>
-        <button class="menu-btn" type="button" aria-label="Open menu"><span></span></button>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
       </div>
     </div>
   </header>
@@ -63,9 +62,9 @@
         <label for="summary">Short description</label>
         <textarea id="summary" name="summary" required maxlength="280"></textarea>
       </div>
-      <div class="field">
-        <label for="details">Article body, if this is an article</label>
-        <textarea id="details" name="details" maxlength="4000"></textarea>
+      <div class="field" id="details-field" hidden>
+        <label for="details">Article body</label>
+        <textarea id="details" name="details" maxlength="20000" placeholder="Separate paragraphs with a blank line. Start a line with ## for a heading."></textarea>
       </div>
       <button class="btn btn-primary" type="submit">Save entry</button>
       <p class="form-note">Permanent posts belong in the site’s data files until a shared database is added.</p>

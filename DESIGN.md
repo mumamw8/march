@@ -59,7 +59,7 @@ Geist is self-hosted. Headlines are large, medium weight, and tightly tracked. D
 
 ## Layout
 
-Articles content uses a wide hero and a three-column card grid. Directory controls and rows stay in a narrow centered column. Detail pages use a wider left-aligned column.
+Articles content uses a wide hero and a three-column card grid. Directory search is 720px wide and rows sit in a 920px centered column. Detail pages use a wider left-aligned column.
 
 ## Elevation & Depth
 
@@ -72,7 +72,7 @@ Buttons, chips, search, and Save controls are pills. Article covers use rounded 
 ## Components
 
 - Header with brand, section nav, and pill actions
-- Article cover: split color panels, paired white marks, title on the dark panel
+- Article cover: split color panels, an M-shaped mark over soft shapes, title on the dark panel
 - Directory row: rank, avatar, name, maker, truncated summary, save count, Save
 - Topic and category filters
 - Submit form and Saved list
