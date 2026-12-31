@@ -349,11 +349,11 @@ function setupSubmit() {
       }
     }
     const blocks = (data.details || "").split(/\n\s*\n|\n(?=## )|(?<=^## .*)\n/m).map((b) => b.trim()).filter(Boolean);
-    const slug = `${data.name || data.title}`
+    const slug = `${data.name
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "")
-      .slice(0, 48)}-${Date.now().toString(36)}`;
+      .slice(0, 48) || "entry"}-${Date.now().toString(36)}`;
     const entry =
       kind === "article"
         ? {
